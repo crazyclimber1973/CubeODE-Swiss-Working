@@ -1,0 +1,13 @@
+Format from Terminal and keep macOS off the card before copying games. One user got it working by repartitioning with diskutil using MBR and FAT32, while deleting Finder's ._ files on their own didn't help.
+github
+diskutil list
+sudo diskutil eraseDisk FAT32 GAMECUBE MBRFormat /dev/diskN
+sudo mdutil -i off /Volumes/GAMECUBE
+touch /Volumes/GAMECUBE/.metadata_never_index
+cp ~/path/to/GCLoader/boot.iso /Volumes/GAMECUBE/
+mkdir /Volumes/GAMECUBE/games
+cp ~/path/to/game1.iso /Volumes/GAMECUBE/games/
+cp ~/path/to/game2.iso /Volumes/GAMECUBE/games/
+diskutil eject /Volumes/GAMECUBE
+
+Replace diskN with your card's disk number from diskutil list, and check it carefully, because eraseDisk wipes whatever disk you name. Don't open the card in Finder between copies.
